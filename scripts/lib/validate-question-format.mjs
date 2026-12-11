@@ -167,6 +167,26 @@ export function deriveAnswerFields(q) {
     };
   }
 
+  // Explicit answer from bank (e.g. AIME integer answers).
+  if (q.answerValue != null && String(q.answerValue).trim()) {
+    const v = String(q.answerValue).trim();
+    return {
+      answer_value: v,
+      answer_type: /^-?\d+(\.\d+)?$/.test(v) ? "numeric" : "expression",
+    };
+  }
+
+  const boxed = String(q.solution ?? "").match(/\\boxed\{([^{}]+)\}/);
+  if (boxed) {
+    const v = boxed[1].replace(/^\$+|\$+$/g, "").trim();
+    if (v) {
+      return {
+        answer_value: v,
+        answer_type: /^-?\d+(\.\d+)?$/.test(v) ? "numeric" : "expression",
+      };
+    }
+  }
+
   // Long-answer: no authoritative answer_value yet — mark expression, leave null
   // so grading falls back to AI check.
   return { answer_value: null, answer_type: "expression" };

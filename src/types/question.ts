@@ -1,16 +1,31 @@
 export type Curriculum = "HSC" | "IB" | "AP" | "A-Level";
 
 /** Competition/curriculum id as stored in the database. */
-export type Competition = "AMC10" | "AMC12" | "HSC" | "IB" | "AP" | "A_LEVEL";
+export type Competition =
+  | "AMC8"
+  | "AMC10"
+  | "AMC12"
+  | "AIME"
+  | "HSC"
+  | "IB"
+  | "AP"
+  | "A_LEVEL";
 
-/** Display label for a question's source — legacy curricula plus AMC. */
-export type CurriculumLabel = Curriculum | "AMC 10" | "AMC 12";
+/** Display label for a question's source — legacy curricula plus olympiads. */
+export type CurriculumLabel =
+  | Curriculum
+  | "AMC 8"
+  | "AMC 10"
+  | "AMC 12"
+  | "AIME";
 
 export type Difficulty = "Easy" | "Medium" | "Hard";
 
 export const COMPETITION_TO_LABEL: Record<Competition, CurriculumLabel> = {
+  AMC8: "AMC 8",
   AMC10: "AMC 10",
   AMC12: "AMC 12",
+  AIME: "AIME",
   HSC: "HSC",
   IB: "IB",
   AP: "AP",
@@ -18,8 +33,10 @@ export const COMPETITION_TO_LABEL: Record<Competition, CurriculumLabel> = {
 };
 
 export const LABEL_TO_COMPETITION: Record<CurriculumLabel, Competition> = {
+  "AMC 8": "AMC8",
   "AMC 10": "AMC10",
   "AMC 12": "AMC12",
+  AIME: "AIME",
   HSC: "HSC",
   IB: "IB",
   AP: "AP",
@@ -43,9 +60,9 @@ export interface Question {
   competition?: Competition;
   /** AMC-only: competition year (e.g. 2023). */
   amcYear?: number;
-  /** AMC-only: "A" or "B" variant. */
-  amcVariant?: "A" | "B";
-  /** AMC-only: problem number 1–25. */
+  /** Contest variant: A/B (AMC 10/12), I/II (AIME). */
+  amcVariant?: "A" | "B" | "I" | "II";
+  /** Contest problem number (AMC 1–25, AIME 1–15). */
   problemNumber?: number;
   /** AMC-only: derived bucket "1-10" | "11-20" | "21-25". */
   difficultyBucket?: string;

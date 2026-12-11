@@ -21,7 +21,7 @@ export interface QuestionSummary {
   preview: string;
   isMcq: boolean;
   amcYear?: number;
-  amcVariant?: "A" | "B";
+  amcVariant?: "A" | "B" | "I" | "II";
   problemNumber?: number;
 }
 
@@ -29,8 +29,10 @@ export function questionToSummary(q: Question): QuestionSummary {
   const competition =
     q.competition ??
     ({
+      "AMC 8": "AMC8",
       "AMC 10": "AMC10",
       "AMC 12": "AMC12",
+      AIME: "AIME",
       HSC: "HSC",
       IB: "IB",
       AP: "AP",

@@ -15,11 +15,17 @@ import { useAchievementStats } from "@/lib/profile/useAchievementStats";
 import { ACHIEVEMENTS } from "@/lib/profile/constants";
 
 const COMPETITION_GROUPS = [
+  { key: "AMC 8", match: (q: QuestionSummary) => q.competition === "AMC8" },
   { key: "AMC 10", match: (q: QuestionSummary) => q.competition === "AMC10" },
   { key: "AMC 12", match: (q: QuestionSummary) => q.competition === "AMC12" },
+  { key: "AIME", match: (q: QuestionSummary) => q.competition === "AIME" },
   {
     key: "Other",
-    match: (q: QuestionSummary) => q.competition !== "AMC10" && q.competition !== "AMC12",
+    match: (q: QuestionSummary) =>
+      q.competition !== "AMC8" &&
+      q.competition !== "AMC10" &&
+      q.competition !== "AMC12" &&
+      q.competition !== "AIME",
   },
 ] as const;
 

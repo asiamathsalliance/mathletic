@@ -33,7 +33,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <div>
         <h1 className="text-page-title">Problems</h1>
         <p className="text-muted-foreground mt-1">
-          {initial.bankTotal.toLocaleString()} questions — AMC 10/12, HSC, IB, AP, and A-Level
+          {initial.bankTotal.toLocaleString()} questions — AMC 8/10/12, AIME, HSC, IB, AP, and A-Level
         </p>
       </div>
 

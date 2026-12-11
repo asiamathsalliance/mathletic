@@ -1,13 +1,19 @@
 import { notFound } from "next/navigation";
 import { TopicPageClient } from "@/app/[curriculum]/[topic]/TopicPageClient";
 import { DIFFICULTIES, FILTER_YEARS } from "@/types/question";
+import type { Competition, CurriculumLabel } from "@/types/question";
 import { AMC_BROWSE_TOPICS } from "@/lib/competitions";
 import { topicToSlug, slugToTopicName } from "@/lib/curriculumStreams";
 import { getQuestionsByTopic } from "@/lib/questions";
 
-const VARIANT_META = {
-  "10": { competition: "AMC10" as const, label: "AMC 10" },
-  "12": { competition: "AMC12" as const, label: "AMC 12" },
+const VARIANT_META: Record<
+  string,
+  { competition: Competition; label: CurriculumLabel }
+> = {
+  "8": { competition: "AMC8", label: "AMC 8" },
+  "10": { competition: "AMC10", label: "AMC 10" },
+  "12": { competition: "AMC12", label: "AMC 12" },
+  aime: { competition: "AIME", label: "AIME" },
 };
 
 interface PageProps {
@@ -23,14 +29,14 @@ interface PageProps {
 
 export function generateStaticParams() {
   const topics = AMC_BROWSE_TOPICS.map((t) => topicToSlug(t));
-  return (["10", "12"] as const).flatMap((variant) =>
+  return (["8", "10", "12", "aime"] as const).flatMap((variant) =>
     topics.map((topic) => ({ variant, topic }))
   );
 }
 
 export default async function AmcTopicPage({ params, searchParams }: PageProps) {
   const { variant, topic: topicSlug } = await params;
-  const meta = VARIANT_META[variant as keyof typeof VARIANT_META];
+  const meta = VARIANT_META[variant];
   if (!meta) notFound();
 
   const topicName = slugToTopicName(topicSlug ?? "", [...AMC_BROWSE_TOPICS]);

@@ -18,6 +18,8 @@ import questionsIb from "@/data/questions-ib.json";
 import questionsAp from "@/data/questions-ap.json";
 import questionsAlevel from "@/data/questions-alevel.json";
 import questionsAmc from "@/data/questions-amc.json";
+import questionsAmc8 from "@/data/questions-amc8.json";
+import questionsAime from "@/data/questions-aime.json";
 import amcDiagrams from "@/data/amc-diagrams.json";
 import { createAnonClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -44,12 +46,16 @@ const LABEL_FROM_CURRICULUM: Record<string, Competition> = {
   IB: "IB",
   AP: "AP",
   "A-Level": "A_LEVEL",
+  "AMC 8": "AMC8",
   "AMC 10": "AMC10",
   "AMC 12": "AMC12",
+  AIME: "AIME",
 };
 
 const jsonQuestions: Question[] = [
+  ...(questionsAmc8 as Question[]),
   ...(questionsAmc as Question[]),
+  ...(questionsAime as Question[]),
   ...(questionsHsc as Question[]),
   ...(questionsIb as Question[]),
   ...(questionsAp as Question[]),

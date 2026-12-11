@@ -38,8 +38,10 @@ const DIFFICULTY_STYLE: Record<
 };
 
 const COMPETITION_STYLE: Record<string, { solved: string; remaining: string }> = {
+  "AMC 8": { solved: "#2E6DA4", remaining: "#E4EEF5" },
   "AMC 10": { solved: "#B8D444", remaining: "#E8F0C4" },
   "AMC 12": { solved: "#87C61A", remaining: "#EEF8D0" },
+  AIME: { solved: "#7B4FA6", remaining: "#EDE4F4" },
   Other: { solved: "#2F7D4F", remaining: "#E7F3EC" },
 };
 

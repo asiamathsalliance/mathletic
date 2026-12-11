@@ -53,8 +53,10 @@ const CURRICULUM_TO_COMPETITION = {
   IB: "IB",
   AP: "AP",
   "A-Level": "A_LEVEL",
+  "AMC 8": "AMC8",
   "AMC 10": "AMC10",
   "AMC 12": "AMC12",
+  AIME: "AIME",
 };
 
 function mapQuestion(q) {
@@ -64,7 +66,11 @@ function mapQuestion(q) {
     Array.isArray(q.choices) &&
     q.choices.length >= 4 &&
     typeof q.correctIndex === "number";
-  const isAmc = competition === "AMC10" || competition === "AMC12";
+  const isContest =
+    competition === "AMC8" ||
+    competition === "AMC10" ||
+    competition === "AMC12" ||
+    competition === "AIME";
   const { ok, issues } = validateSolutionFormat(q.solution);
   const answers = deriveAnswerFields(q);
   return {
@@ -76,10 +82,10 @@ function mapQuestion(q) {
     year: q.year ?? null,
     exam_source: q.examSource ?? null,
     difficulty: q.difficulty,
-    amc_year: isAmc ? q.amcYear ?? q.year ?? null : null,
-    amc_variant: isAmc ? q.amcVariant ?? null : null,
-    problem_number: isAmc ? q.problemNumber ?? null : null,
-    difficulty_bucket: isAmc ? q.difficultyBucket ?? null : null,
+    amc_year: isContest ? q.amcYear ?? q.year ?? null : null,
+    amc_variant: isContest ? q.amcVariant ?? null : null,
+    problem_number: isContest ? q.problemNumber ?? null : null,
+    difficulty_bucket: isContest ? q.difficultyBucket ?? null : null,
     question_text: q.questionText,
     image_url: q.image && q.image !== "none" ? q.image : q.questionImage ?? null,
     choices: isMcq ? q.choices : null,
@@ -95,7 +101,9 @@ function mapQuestion(q) {
 }
 
 const files = [
+  "questions-amc8.json",
   "questions-amc.json",
+  "questions-aime.json",
   "questions-hsc.json",
   "questions-ib.json",
   "questions-ap.json",

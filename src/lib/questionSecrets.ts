@@ -8,6 +8,8 @@ import questionsIb from "@/data/questions-ib.json";
 import questionsAp from "@/data/questions-ap.json";
 import questionsAlevel from "@/data/questions-alevel.json";
 import questionsAmc from "@/data/questions-amc.json";
+import questionsAmc8 from "@/data/questions-amc8.json";
+import questionsAime from "@/data/questions-aime.json";
 
 export interface QuestionSecret {
   id: string;
@@ -22,7 +24,9 @@ export interface QuestionSecret {
   examSource: string;
 }
 
-function deriveFromQuestion(q: Question): QuestionSecret {
+type BankQuestion = Question & { answerValue?: string | null };
+
+function deriveFromQuestion(q: BankQuestion): QuestionSecret {
   const isMcq =
     Array.isArray(q.choices) &&
     q.choices.length >= 4 &&
@@ -47,6 +51,18 @@ function deriveFromQuestion(q: Question): QuestionSecret {
     const isSimpleFrac = /^-?\d+\/\d+$/.test(numericPlain);
     answerValue = latex || raw;
     answerType = isNumeric || isSimpleFrac ? "numeric" : "expression";
+  } else if (q.answerValue != null && String(q.answerValue).trim()) {
+    answerValue = String(q.answerValue).trim();
+    answerType = /^-?\d+(\.\d+)?$/.test(answerValue) ? "numeric" : "expression";
+  } else {
+    const boxed = String(q.solution ?? "").match(/\\boxed\{([^{}]+)\}/);
+    if (boxed) {
+      const v = boxed[1]!.replace(/^\$+|\$+$/g, "").trim();
+      if (v) {
+        answerValue = v;
+        answerType = /^-?\d+(\.\d+)?$/.test(v) ? "numeric" : "expression";
+      }
+    }
   }
 
   return {
@@ -65,7 +81,9 @@ function deriveFromQuestion(q: Question): QuestionSecret {
 
 const secretsById = new Map<string, QuestionSecret>(
   [
-    ...(questionsAmc as Question[]),
+    ...(questionsAmc8 as BankQuestion[]),
+    ...(questionsAmc as BankQuestion[]),
+    ...(questionsAime as BankQuestion[]),
     ...(questionsHsc as Question[]),
     ...(questionsIb as Question[]),
     ...(questionsAp as Question[]),

@@ -60,11 +60,14 @@ type AttemptRow = {
 };
 
 const COMPETITION_GROUPS = [
+  { key: "AMC 8", match: (c: string) => c === "AMC8" },
   { key: "AMC 10", match: (c: string) => c === "AMC10" },
   { key: "AMC 12", match: (c: string) => c === "AMC12" },
+  { key: "AIME", match: (c: string) => c === "AIME" },
   {
     key: "Other",
-    match: (c: string) => c !== "AMC10" && c !== "AMC12",
+    match: (c: string) =>
+      c !== "AMC8" && c !== "AMC10" && c !== "AMC12" && c !== "AIME",
   },
 ] as const;
 

@@ -33,10 +33,14 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# AMC scrape/build scratch (keep src/data/questions-amc.json)
+# AMC/AIME scrape/build scratch (keep src/data/questions-*.json)
 /scripts/tmp-amc/
+/scripts/tmp-amc8/
+/scripts/tmp-aime/
 /scripts/tmp-format-issues.json
 /scripts/tmp-latex-forced-issues.json
+/scripts/tmp-latex-*.json
+/scripts/tmp-asy-preview/
 
 # vercel
 .vercel

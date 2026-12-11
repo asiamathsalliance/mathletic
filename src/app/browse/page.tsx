@@ -20,13 +20,25 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** AMC 10 ↔ HSC greens; AMC 12 ↔ IB golds (swapped from prior browse themes). */
+/** Contest browse sections (AMC 8/10/12 + AIME). */
 const AMC_COMPETITIONS = [
+  {
+    id: "AMC8" as const,
+    variant: "8",
+    sectionId: "amc-8",
+    label: "AMC 8",
+    blurb: "Middle-school AMC — 25 questions per exam, multiple choice.",
+    titleClass: "text-[#235682]",
+    accentClass: "text-[#235682]",
+    cardHover: "hover:border-[#235682] hover:bg-[#EAF2F8]",
+    iconBg: "bg-[#E4EEF5]",
+  },
   {
     id: "AMC10" as const,
     variant: "10",
     sectionId: "amc-10",
     label: "AMC 10",
+    blurb: "Past AMC problems by topic — 25 questions per exam, multiple choice.",
     titleClass: "text-[#1C4B3B]",
     accentClass: "text-[#1C4B3B]",
     cardHover: "hover:border-[#1C4B3B] hover:bg-[#E7EFE9]",
@@ -37,10 +49,22 @@ const AMC_COMPETITIONS = [
     variant: "12",
     sectionId: "amc-12",
     label: "AMC 12",
+    blurb: "Past AMC problems by topic — 25 questions per exam, multiple choice.",
     titleClass: "text-[#8A6410]",
     accentClass: "text-[#8A6410]",
     cardHover: "hover:border-[#8A6410] hover:bg-[#F7F0DE]",
     iconBg: "bg-[#F3EBD4]",
+  },
+  {
+    id: "AIME" as const,
+    variant: "aime",
+    sectionId: "aime",
+    label: "AIME",
+    blurb: "Invitational exam — 15 questions per contest, integer answers 000–999.",
+    titleClass: "text-[#5D3A80]",
+    accentClass: "text-[#5D3A80]",
+    cardHover: "hover:border-[#7B4FA6] hover:bg-[#F3EDF8]",
+    iconBg: "bg-[#EDE4F4]",
   },
 ];
 
@@ -180,9 +204,7 @@ export default function BrowsePage() {
           >
             <div className="mb-5">
               <h2 className={`text-2xl font-semibold ${comp.titleClass}`}>{comp.label}</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                Past AMC problems by topic — 25 questions per exam, multiple choice.
-              </p>
+              <p className="text-sm text-muted-foreground mt-1">{comp.blurb}</p>
             </div>
 
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
